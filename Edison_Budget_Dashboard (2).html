@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edison Engineering Budget</title>
+<style>
+:root{color-scheme:light;--ink:#102b40;--muted:#4f6374;--accent:#00675f;--line:#d9e3e8;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:var(--ink);font:15px system-ui,sans-serif}
+header{background:#102b40;color:white;padding:3rem max(5vw,1rem) 3.5rem}header p{color:#c3e0e0;margin:0}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin:.6rem 0 0}h2{margin:0;font-size:1.35rem}
+main{max-width:1450px;margin:auto;padding:0 max(3vw,1rem) 3rem}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-1.7rem 0 1.15rem}
+article,.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px}
+article{padding:1.15rem}article span,.muted{color:var(--muted)}article strong{display:block;font-size:clamp(1.15rem,2vw,1.8rem);letter-spacing:-.045em;margin:.3rem 0}
+.release{border-left:4px solid var(--accent);background:#e8f5ef;padding:1rem 1.2rem;border-radius:8px;margin-bottom:1.2rem}.release p{margin:.35rem 0 0}
+.panel{padding:1.1rem}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:.7rem;margin:1rem 0}
+label{font-size:.85rem;font-weight:650;display:grid;gap:.25rem}select,input{min-height:40px;font:inherit;color:inherit;background:white;border:1px solid #8aa2ad;border-radius:7px;padding:.4rem .7rem}
+.scroll{overflow:auto}.scroll:focus-visible{outline:2px solid var(--accent)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.89rem}th,td{text-align:left;padding:.72rem .62rem;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#e9f0f4}tbody tr:nth-child(even){background:#f7fafb}.num{text-align:right}
+meter{width:70px;height:12px;vertical-align:middle;margin-right:.4rem;accent-color:var(--accent)}.flag{color:var(--accent);font-weight:650}
+footer{margin-top:1rem;font-size:.82rem}.muted{font-size:.9rem}
+@media(max-width:750px){.cards{grid-template-columns:repeat(2,1fr)}.panel{padding:.75rem}}
+</style></head>
+<body><header><p>FY27 Engineering · Site 091 · USD</p><h1>Edison budget utilization</h1></header>
+<main>
+<section class="cards" aria-label="Budget summary">
+<article><span>FY27 Finance revised budget</span><strong>$2,461,519</strong><span>10 matched Engineering lines</span></article>
+<article><span>FY27 Finance utilized</span><strong>48.64%</strong><span>$1,264,353.32 available</span></article>
+<article><span>Q3 utilization on 20 Oct</span><strong>32.33%</strong><span>$773,219.32 of $2,391,319</span></article>
+<article><span>Q4 Engineering plan</span><strong>$1,656,472</strong><span>$70,200 TE released · $1,586,272 ME pending</span></article>
+</section>
+<section class="release"><strong>$70,200 Q4 TE release confirmed</strong><p>Finance posted the full release under <strong>NPI - EDN-PMI - ENG</strong>. The revision from $98,583 to $168,783 is already included in the FY27 Finance total. The Q4 plan also includes this TE allocation.</p></section>
+<section class="panel"><h2>Budget lines</h2>
+<div class="controls">
+<label>Reporting view<select id="view"><option value="map">20 Oct to latest mapping</option><option value="fy">FY27 Finance export</option><option value="q3">Q3 FY27 · 20 Oct baseline</option><option value="q4">Q4 FY27 · Budget plan</option></select></label>
+<label>Search program or budget line<input id="search" type="search" placeholder="e.g. PMI"></label>
+<label id="deptLabel" hidden>Expense type<select id="dept"><option value="">All expenses</option><option>ME</option><option>TE</option></select></label>
+</div>
+<p class="muted" id="context"></p>
+<div class="scroll" tabindex="0" aria-label="Budget line data"><table><thead></thead><tbody></tbody></table></div>
+<p class="muted" id="count" aria-live="polite"></p></section>
+<footer class="muted">Sources · Budget (5).xlsx, 20 Oct 2026 utilization snapshot, and Finance email “RE: EDISON - Investment under EXP”.</footer>
+</main>
+<script id="budget-data" type="application/json">{"fy": [["General", "NPI - EDN-Brillance 27KW - ENG", null, null, null, null, null, null, null, "Included in Brilliance ENG"], ["AUX DC 5kW PSU", "NPI - EDN-AUX DC 5KW-PSU - ENG", 262981, 79541.14372, 0, 79541.14372, 0.30245965951912873, 183439.86, 0.31, "Mapped by program"], ["AUX Power Shelf", "NPI - EDN-AUX Powershelf - ENG", 148076, 29569.69443, 0, 29569.69443, 0.19969268774143006, 118506.31, 0.2, "Mapped by program"], ["Brilliance 27kW PSU", "NPI - EDN-Brillance 27KW - ENG", 431678, 232079.79983, 101761.85377, 333841.6536, 0.7733580437270373, 97836.35, 0.78, "Includes General"], ["DC PDU Module", "NPI - EDN-DC PDU Module - ENG", 120068, 27198.57005, 0, 27198.57005, 0.2265263854649032, 92869.43, 0.23, "Mapped by program"], ["Dynamo 18kW BBU", "NPI - EDN-Dynamo 18KW-BBU - ENG", 586336, 253902.93391, 117616.24919, 371519.1831, 0.633628470876767, 214816.82, 0.64, "Mapped by program"], ["Illuminator 108kW PowerShelf", "NPI - EDN-illuminator 108KW Pwr Shelf - ENG", 233612, 43259.57157, 0, 43259.57157, 0.18517700961423214, 190352.43, 0.19, "Mapped by program"], ["DC PDU Shelf", "NPI - EDN-DC PDU shelf - ENG", 157427, 29171.28058, 0, 29171.28058, 0.1853003651216119, 128255.72, 0.19, "Mapped by program"], ["PMI", "NPI - EDN-PMI - ENG", 168783, 76241.83223, 26059.87285, 102301.70508, 0.606113797479604, 66481.29, 0.61, "Includes Q4 TE release"], ["Power Rack", "NPI - EDN-Power Rack - ENG", 58150, 0, 0, 0, 0, 58150, 0, "Mapped by program"], ["Equinox 18kW SuperCap", "NPI - EDN-Equinox 18KW supercap - ENG", 294408, 121752.28323, 59010.60374, 180762.88697, 0.613987687053341, 113645.11, 0.62, "Mapped by program"]], "q": [["General", "ME", 129500, 0, 0, null, null], ["AUX DC 5kW PSU", "ME", 228381, 44922.94, 0.19670173963683496, 281016, null], ["AUX Power Shelf", "ME", 124076, 5426.94, 0.043738837486701695, 120710, null], ["Brilliance 27kW PSU", "ME", 243378, 127566.49, 0.5241496355463517, 238980, null], ["DC PDU Module", "ME", 94268, 1235.94, 0.013110917808800441, 119864, null], ["Dynamo 18kW BBU", "ME", 419936, 55510.75, 0.1321885954050141, 220170, null], ["Illuminator 108kW PowerShelf", "ME", 199212, 8740.69, 0.04387632271148325, 246598, null], ["DC PDU Shelf", "ME", 137027, 8599.15, 0.06275515044480284, 142906, null], ["PMI", "ME", 72583, 10383.91, 0.14306256285907168, 57236, null], ["Power Rack", "ME", 44750, 0, 0, 46500, null], ["Equinox 18kW SuperCap", "ME", 219008, 45032.51, 0.20562038829631796, 112292, null], ["General", "TE", 1000, 1000, 1, null, "100% · already separated"], ["AUX DC 5kW PSU", "TE", 34600, 34600, 1, null, "100% · already separated"], ["AUX Power Shelf", "TE", 24000, 24000, 1, null, "100% · already separated"], ["Brilliance 27kW PSU", "TE", 57800, 57800, 1, 10000, "100% · already separated"], ["DC PDU Module", "TE", 25800, 25800, 1, 9600, "100% · already separated"], ["Dynamo 18kW BBU", "TE", 166400, 166400, 1, 16200, "100% · already separated"], ["Illuminator 108kW PowerShelf", "TE", 34400, 34400, 1, 12000, "100% · already separated"], ["DC PDU Shelf", "TE", 20400, 20400, 1, null, "100% · already separated"], ["PMI", "TE", 26000, 26000, 1, 9600, "100% · already separated"], ["Power Rack", "TE", 13400, 0, 0, null, null], ["Equinox 18kW SuperCap", "TE", 75400, 75400, 1, 12800, "100% · already separated"]], "map": [["General", "NPI - EDN-Brillance 27KW - ENG", null, null, null, null, null, null, null, null, "Rolled into Brilliance"], ["AUX DC 5kW PSU", "NPI - EDN-AUX DC 5KW-PSU - ENG", 262981, 79522.94, 183458.06, 281016, 262981, 79541.14372, 183439.86, 0.30245965951912873, null], ["AUX Power Shelf", "NPI - EDN-AUX Powershelf - ENG", 148076, 29426.94, 118649.06, 120710, 148076, 29569.69443, 118506.31, 0.19969268774143006, null], ["Brilliance 27kW PSU", "NPI - EDN-Brillance 27KW - ENG", 431678, 186366.49, 245311.51, 248980, 431678, 333841.6536, 97836.35, 0.7733580437270373, "Finance balance includes General"], ["DC PDU Module", "NPI - EDN-DC PDU Module - ENG", 120068, 27035.94, 93032.06, 129464, 120068, 27198.57005, 92869.43, 0.2265263854649032, null], ["Dynamo 18kW BBU", "NPI - EDN-Dynamo 18KW-BBU - ENG", 586336, 221910.75, 364425.25, 236370, 586336, 371519.1831, 214816.82, 0.633628470876767, null], ["Illuminator 108kW PowerShelf", "NPI - EDN-illuminator 108KW Pwr Shelf - ENG", 233612, 43140.69, 190471.31, 258598, 233612, 43259.57157, 190352.43, 0.18517700961423214, null], ["DC PDU Shelf", "NPI - EDN-DC PDU shelf - ENG", 157427, 28999.15, 128427.85, 142906, 157427, 29171.28058, 128255.72, 0.1853003651216119, null], ["PMI", "NPI - EDN-PMI - ENG", 98583, 36383.91, 62199.09, 66836, 168783, 102301.70508, 66481.29, 0.606113797479604, "Includes Q4 TE release"], ["Power Rack", "NPI - EDN-Power Rack - ENG", 58150, 0, 58150, 46500, 58150, 0, 58150, 0, null], ["Equinox 18kW SuperCap", "NPI - EDN-Equinox 18KW supercap - ENG", 294408, 120432.51000000001, 173975.49, 125092, 294408, 180762.88697, 113645.11, 0.613987687053341, null]]}</script>
+<script>
+const data=JSON.parse(document.querySelector('#budget-data').textContent);
+const view=document.querySelector('#view'), search=document.querySelector('#search'), dept=document.querySelector('#dept');
+const n=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const cash=x=>x==null?'—':n.format(x);
+const pct=x=>x==null?'—':n.format(100*x)+'%';
+const views={
+ map:{headers:['Program','Finance budget line','20 Oct Q3 budget','20 Oct Q3 utilized','20 Oct Q3 balance','Q4 planned budget','Latest FY27 budget','Latest FY27 utilized','Latest FY27 available','Latest utilized %','Mapping note'],numeric:[2,3,4,5,6,7,8,9],context:'General is rolled into Brilliance for this comparison. The October baseline covers Q3 and the latest export covers FY27. Quarter-level current utilization is unavailable.'},
+ fy:{headers:['Program','Finance budget line','Revised budget','Committed','Pre-committed','Utilized','Utilization','Available','Status'],numeric:[2,3,4,5,6,7],context:'Utilized equals committed plus pre-committed. The Finance export combines ME and TE across FY27. General is included in Brilliance. Scope is site 091 USD Engineering lines.'},
+ q3:{headers:['Program','Expense type','Q3 budget','20 Oct utilized','20 Oct utilization','TE status'],numeric:[2,3,4],context:'20 Oct 2026 baseline. The TE amounts marked 100% were already separated in the baseline. Current quarter utilization remains unavailable.'},
+ q4:{headers:['Program','Expense type','Q4 planned budget','Budget release status','Current utilization'],numeric:[2],context:'The TE amounts by program reflect the original plan. Finance released the full $70,200 to PMI Engineering. The $1,586,272 ME budget is pending release. Q4 utilization is unavailable.'}
+};
+function render(){
+ const key=view.value, config=views[key], fy=key==='fy', map=key==='map', term=search.value.trim().toLowerCase();
+ document.querySelector('#deptLabel').style.display=(fy||map)?'none':'grid';
+ document.querySelector('#context').textContent=config.context;
+ const head=document.createElement('tr');
+ config.headers.forEach((label,i)=>{const th=document.createElement('th');th.scope='col';th.textContent=label;if(config.numeric.includes(i))th.className='num';head.append(th)});
+ document.querySelector('thead').replaceChildren(head);
+ const result=document.createDocumentFragment();
+ let count=0;
+ for(const row of (map?data.map:fy?data.fy:data.q)){
+  if(!fy&&!map&&dept.value&&row[1]!==dept.value)continue;
+  if(!row.slice(0,2).join(' ').toLowerCase().includes(term))continue;
+  const values=map?[row[0],row[1]||'—',...row.slice(2,9).map(cash),pct(row[9]),row[10]||'—']:fy?[row[0],row[1]||'—',...row.slice(2,6).map(cash),pct(row[6]),cash(row[7]),row[9]]
+   :key==='q3'?[row[0],row[1],cash(row[2]),cash(row[3]),pct(row[4]),row[6]||'—']
+   :[row[0],row[1],cash(row[5]),row[5]==null?'—':row[1]==='TE'?'Released via PMI ENG':'Pending release','Unavailable'];
+  const tr=document.createElement('tr');
+  values.forEach((value,i)=>{
+   const td=document.createElement('td');td.textContent=value;
+   if(config.numeric.includes(i))td.className='num';
+   if(fy&&i===6&&row[6]!=null){const meter=document.createElement('meter');meter.min=0;meter.max=1;meter.value=row[6];meter.setAttribute('aria-label',value);td.prepend(meter)}
+   if((fy&&row[0]==='PMI'&&i===8)||(key==='q3'&&i===5&&row[6])||(key==='q4'&&i===3&&row[1]==='TE'&&row[5]!=null))td.classList.add('flag');
+   tr.append(td);
+  });
+  result.append(tr);count++;
+ }
+ document.querySelector('tbody').replaceChildren(result);
+ document.querySelector('#count').textContent=count?count+' budget lines shown':'No matching budget lines.';
+}
+view.addEventListener('change',render);dept.addEventListener('change',render);search.addEventListener('input',render);render();
+</script></body></html>
